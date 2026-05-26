@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Profile</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-nav">
+    <a href="/" class="button button-secondary">Home</a>
+    <a href="/logout" class="button">Logout</a>
+</div>
+
+<div class="container">
+    <h1>Your Profile</h1>
+    
+    <div class="auth-container">
+        <form id="profileForm">
+            <label>Username (cannot be changed)</label><br>
+            <input type="text" id="username" disabled>
+            
+            <br><br>
+            
+            <label>Full Name</label><br>
+            <input type="text" id="fullName" name="fullName" placeholder="Enter your full name">
+            
+            <br><br>
+            
+            <label>Email</label><br>
+            <input type="email" id="email" name="email" placeholder="Enter your email">
+            
+            <br><br>
+            
+            <label>Phone</label><br>
+            <input type="text" id="phone" name="phone" placeholder="Enter your phone number">
+            
+            <br><br>
+            
+            <button type="submit" style="width: 100%;">Update Profile</button>
+        </form>
+        <p id="message" style="margin-top: 15px;"></p>
+    </div>
+</div>
+
+<script>
+    fetch("/auth/api/me")
+    .then(res => {
+        if (res.status === 401) {
+            window.location.href = "/login.html";
+            return;
+        }
+        return res.json();
+    })
+    .then(user => {
+        if (user) {
+            document.getElementById("username").value = user.username;
+            if (user.profile) {
+                document.getElementById("fullName").value = user.profile.fullName || "";
+                document.getElementById("email").value = user.profile.email || "";
+                document.getElementById("phone").value = user.profile.phone || "";
+            }
+        }
+    });
+
+    document.getElementById("profileForm").onsubmit = (e) => {
+        e.preventDefault();
+        const data = {
+            fullName: document.getElementById("fullName").value,
+            email: document.getElementById("email").value,
+            phone: document.getElementById("phone").value
+        };
+
+        fetch("/auth/api/profile", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(data)
+        })
+        .then(res => res.text())
+        .then(msg => {
+            const msgEl = document.getElementById("message");
+            msgEl.textContent = msg;
+            msgEl.style.color = msg.includes("Successfully") ? "green" : "red";
+        });
+    };
+</script>
+
+</body>
+</html>

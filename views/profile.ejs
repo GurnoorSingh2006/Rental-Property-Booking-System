@@ -1,0 +1,127 @@
+<%- include('partials/header', { title: 'Edit Profile | Dream Rentals' }) %>
+<%- include('partials/navbar') %>
+
+<main class="max-w-4xl mx-auto px-4 py-10 flex-1 flex flex-col justify-start animate-fade-in-up">
+    <!-- Breadcrumb -->
+    <div class="mb-6">
+        <a href="/" class="inline-flex items-center gap-2 text-slate-500 hover:text-brand-700 font-semibold text-sm transition-colors duration-200">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Dashboard
+        </a>
+    </div>
+
+    <!-- Split profile layout -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-start">
+        
+        <!-- Left details pane -->
+        <div class="md:col-span-1 bg-white border border-slate-100 rounded-2xl p-6 shadow-premium text-center space-y-4">
+            <div class="w-20 h-20 bg-brand-50 text-brand-700 rounded-full flex items-center justify-center font-bold text-2xl uppercase mx-auto border-2 border-brand-100 shadow-inner">
+                <%= (user.profile?.fullName || user.username).substring(0, 2) %>
+            </div>
+            <div>
+                <h3 class="font-display font-bold text-lg text-navy-950"><%= user.profile?.fullName || user.username %></h3>
+                <p class="text-xs text-slate-400 mt-0.5">Member Account</p>
+            </div>
+            
+            <hr class="border-slate-50">
+            
+            <div class="text-left space-y-3.5 text-xs text-slate-500 font-semibold">
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="user" class="w-4 h-4 text-slate-400"></i>
+                    <span>Username: <%= user.username %></span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                    <i data-lucide="shield" class="w-4 h-4 text-slate-400"></i>
+                    <span>Access Role: <%= user.isAdmin ? 'Site Admin' : 'Regular Guest' %></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right profile form pane -->
+        <div class="md:col-span-2 bg-white border border-slate-100 rounded-2xl p-6 sm:p-8 shadow-premium space-y-6">
+            <div>
+                <h2 class="text-xl font-display font-bold text-navy-950">Profile Settings</h2>
+                <p class="text-xs text-slate-400 mt-0.5">Update your personal information to expedite future rental reservations.</p>
+            </div>
+            
+            <form id="profile-update-form" action="/auth/api/profile" method="POST" class="space-y-4 shadow-none p-0 m-0 bg-transparent max-w-full">
+                <!-- Full Name -->
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-navy-805 uppercase tracking-wider">Full Name</label>
+                    <div class="relative">
+                        <i data-lucide="user" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                        <input type="text" name="fullName" required value="<%= user.profile?.fullName || '' %>" placeholder="Enter your full name" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Email Address -->
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-navy-805 uppercase tracking-wider">Email Address</label>
+                    <div class="relative">
+                        <i data-lucide="mail" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                        <input type="email" name="email" required value="<%= user.profile?.email || '' %>" placeholder="name@domain.com" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Phone -->
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-bold text-navy-805 uppercase tracking-wider">Phone Number</label>
+                    <div class="relative">
+                        <i data-lucide="phone" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                        <input type="tel" name="phone" value="<%= user.profile?.phone || '' %>" placeholder="+1 (555) 000-0000" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200">
+                    </div>
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" class="px-6 py-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-1.5 transform active:scale-95">
+                    <i data-lucide="save" class="w-4 h-4"></i> Save Profile Details
+                </button>
+            </form>
+        </div>
+
+    </div>
+</main>
+
+<script>
+    const profileForm = document.getElementById('profile-update-form');
+    if (profileForm) {
+        profileForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const fullNameVal = profileForm.querySelector('input[name="fullName"]').value;
+            const emailVal = profileForm.querySelector('input[name="email"]').value;
+            const phoneVal = profileForm.querySelector('input[name="phone"]').value;
+            
+            fetch(profileForm.action, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    fullName: fullNameVal,
+                    email: emailVal,
+                    phone: phoneVal,
+                    json: 'true'
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('Your settings have been saved successfully!', 'success', 'Profile Saved');
+                    
+                    // Update layout display details
+                    document.querySelector('.font-display.font-bold').textContent = fullNameVal;
+                    document.querySelector('.w-20.h-20').textContent = fullNameVal.substring(0, 2).toUpperCase();
+                } else {
+                    showToast(data.error || 'Failed to update profile.', 'error');
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showToast('Server connection failed.', 'error');
+            });
+        });
+    }
+</script>
+
+<%- include('partials/footer') %>

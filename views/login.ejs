@@ -1,0 +1,104 @@
+<%- include('partials/header', { title: 'Login | Dream Rentals' }) %>
+<%- include('partials/navbar') %>
+
+<main class="max-w-md mx-auto px-4 py-16 sm:py-24 flex-1 flex flex-col justify-center animate-fade-in-up">
+    <!-- Auth Card -->
+    <div class="glass-panel shadow-2xl rounded-3xl p-8 border border-slate-200/60 space-y-6">
+        <div class="text-center space-y-2">
+            <h2 class="text-3xl font-display font-bold text-navy-950">Welcome Back</h2>
+            <p class="text-xs sm:text-sm text-slate-500">Sign in to manage bookings and message support.</p>
+        </div>
+
+        <form id="login-form" action="/auth/login" method="POST" class="space-y-4 shadow-none p-0 m-0 bg-transparent">
+            <!-- Username -->
+            <div class="space-y-1.5">
+                <label class="block text-xs font-bold text-navy-805 uppercase tracking-wider">Username</label>
+                <div class="relative">
+                    <i data-lucide="user" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                    <input type="text" name="username" required placeholder="Enter your username" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200">
+                </div>
+            </div>
+
+            <!-- Password -->
+            <div class="space-y-1.5">
+                <div class="flex justify-between items-center">
+                    <label class="block text-xs font-bold text-navy-805 uppercase tracking-wider">Password</label>
+                    <a href="#" onclick="showToast('Password reset is not enabled for local demo.', 'info')" class="text-[11px] font-semibold text-brand-700 hover:underline">Forgot password?</a>
+                </div>
+                <div class="relative">
+                    <i data-lucide="key-round" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                    <input type="password" id="password-input" name="password" required placeholder="••••••••" class="w-full pl-10 pr-11 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200">
+                    <button type="button" onclick="togglePasswordVisibility()" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 transition-colors focus:outline-none">
+                        <i data-lucide="eye" id="password-toggle-icon" class="w-4.5 h-4.5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" class="w-full py-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1.5 transform active:scale-95">
+                <i data-lucide="log-in" class="w-4.5 h-4.5"></i> Sign In
+            </button>
+        </form>
+
+        <hr class="border-slate-100">
+
+        <!-- Footer -->
+        <p class="text-center text-xs sm:text-sm text-slate-500">
+            Don't have an account? <a href="/signup" class="font-semibold text-brand-705 hover:underline">Sign up now</a>
+        </p>
+    </div>
+</main>
+
+<script>
+    function togglePasswordVisibility() {
+        const input = document.getElementById('password-input');
+        const icon = document.getElementById('password-toggle-icon');
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.setAttribute('data-lucide', 'eye-off');
+        } else {
+            input.type = 'password';
+            icon.setAttribute('data-lucide', 'eye');
+        }
+        lucide.createIcons();
+    }
+
+    // Ajax login handler
+    const loginForm = document.getElementById('login-form');
+    loginForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const usernameVal = loginForm.querySelector('input[name="username"]').value;
+        const passwordVal = loginForm.querySelector('input[name="password"]').value;
+        
+        fetch(loginForm.action, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'Accept': 'application/json'
+            },
+            body: JSON.stringify({
+                username: usernameVal,
+                password: passwordVal,
+                json: 'true'
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                showToast('Welcome back to Dream Rentals!', 'success', 'Login Successful');
+                setTimeout(() => {
+                    window.location.href = '/';
+                }, 1200);
+            } else {
+                showToast(data.error || 'Invalid username or password', 'error');
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            showToast('Server connection failed.', 'error');
+        });
+    });
+</script>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,373 @@
+<%- include('partials/header', { title: property.name + ' | Dream Rentals' }) %>
+<%- include('partials/navbar') %>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 animate-fade-in-up">
+    <!-- Back Navigation -->
+    <div class="mb-6">
+        <a href="/#properties-section" class="inline-flex items-center gap-2 text-slate-500 hover:text-brand-700 font-semibold text-sm transition-colors duration-200">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i> Back to Properties List
+        </a>
+    </div>
+
+    <!-- Main Property Info Header -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div class="space-y-2">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="bg-brand-50 text-brand-700 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    <%= property.type || 'Apartment' %>
+                </span>
+                <span class="flex items-center gap-1 text-slate-500 text-xs font-medium">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> <%= property.location || 'Goa, India' %>
+                </span>
+            </div>
+            <h1 class="text-3xl sm:text-4xl font-display font-bold text-navy-950 tracking-tight leading-tight"><%= property.name %></h1>
+        </div>
+
+        <div class="flex flex-col items-start md:items-end justify-end space-y-1.5">
+            <p class="text-xs text-slate-400 font-medium">Nightly Rate</p>
+            <p class="text-2xl sm:text-3xl font-display font-extrabold text-brand-700">₹<%= property.price.toLocaleString('en-IN') %><span class="text-slate-400 text-sm font-normal"> / night</span></p>
+        </div>
+    </div>
+
+    <!-- Gallery Section -->
+    <section class="mb-10 space-y-4">
+        <!-- Main Large Photo View -->
+        <div class="h-[400px] md:h-[500px] w-full rounded-2xl overflow-hidden shadow-premium bg-slate-100 relative group">
+            <% if (property.images && property.images.length > 0) { %>
+                <img id="active-gallery-image" src="<%= property.images[0] %>" alt="<%= property.name %>" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+            <% } else { %>
+                <div class="w-full h-full flex items-center justify-center text-slate-300"><i data-lucide="image" class="w-16 h-16"></i></div>
+            <% } %>
+        </div>
+
+        <!-- Thumbnails Slider -->
+        <% if (property.images && property.images.length > 1) { %>
+            <div class="flex gap-4 overflow-x-auto pb-2 snap-x">
+                <% property.images.forEach((img, idx) => { %>
+                    <button onclick="setGalleryImage('<%= img %>', this)" class="snap-start flex-shrink-0 w-28 sm:w-36 h-20 rounded-xl overflow-hidden border-2 <%= idx === 0 ? 'border-brand-700 scale-95 shadow-md' : 'border-transparent opacity-75 hover:opacity-100' %> transition-all duration-200 outline-none">
+                        <img src="<%= img %>" alt="Thumbnail" class="w-full h-full object-cover">
+                    </button>
+                <% }) %>
+            </div>
+        <% } %>
+    </section>
+
+    <!-- Split Grid Details + Sticky booking widget -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-12 items-start">
+        
+        <!-- Left details column (2/3 width) -->
+        <div class="lg:col-span-2 space-y-10">
+            <!-- Property Overview specs -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-premium grid grid-cols-3 gap-4 text-center">
+                <div class="space-y-1">
+                    <i data-lucide="bed" class="w-6 h-6 text-brand-700 mx-auto"></i>
+                    <p class="text-sm font-bold text-navy-950 mt-1"><%= property.bedrooms || 2 %> Bedrooms</p>
+                    <p class="text-[11px] text-slate-400">Spacious & cozy</p>
+                </div>
+                <div class="space-y-1 border-x border-slate-100">
+                    <i data-lucide="bath" class="w-6 h-6 text-brand-700 mx-auto"></i>
+                    <p class="text-sm font-bold text-navy-950 mt-1"><%= property.bathrooms || 2 %> Bathrooms</p>
+                    <p class="text-[11px] text-slate-400">Clean & modern</p>
+                </div>
+                <div class="space-y-1">
+                    <i data-lucide="maximize" class="w-6 h-6 text-brand-700 mx-auto"></i>
+                    <p class="text-sm font-bold text-navy-950 mt-1"><%= property.area || 1200 %> sqft</p>
+                    <p class="text-[11px] text-slate-400">Total area size</p>
+                </div>
+            </div>
+
+            <!-- Full Description -->
+            <div class="space-y-4">
+                <h3 class="text-lg sm:text-xl font-display font-bold text-navy-950">About This Rental</h3>
+                <p class="text-sm sm:text-base text-slate-500 leading-relaxed font-light whitespace-pre-line"><%= property.description %></p>
+            </div>
+
+            <!-- Luxury Amenities -->
+            <div class="space-y-4">
+                <h3 class="text-lg sm:text-xl font-display font-bold text-navy-950">Premium Amenities</h3>
+                <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
+                    <div class="flex items-center gap-3 p-4 bg-white border border-slate-100 rounded-xl shadow-sm text-sm text-navy-800 font-semibold"><i data-lucide="wifi" class="w-5 h-5 text-brand-700"></i> Free Fiber WiFi</div>
+                    <div class="flex items-center gap-3 p-4 bg-white border border-slate-100 rounded-xl shadow-sm text-sm text-navy-800 font-semibold"><i data-lucide="waves" class="w-5 h-5 text-brand-700"></i> Swimming Pool</div>
+                    <div class="flex items-center gap-3 p-4 bg-white border border-slate-100 rounded-xl shadow-sm text-sm text-navy-800 font-semibold"><i data-lucide="snowflake" class="w-5 h-5 text-brand-700"></i> Air Conditioning</div>
+                    <div class="flex items-center gap-3 p-4 bg-white border border-slate-100 rounded-xl shadow-sm text-sm text-navy-800 font-semibold"><i data-lucide="chef-hat" class="w-5 h-5 text-brand-700"></i> Fully Equipped Kitchen</div>
+                    <div class="flex items-center gap-3 p-4 bg-white border border-slate-100 rounded-xl shadow-sm text-sm text-navy-800 font-semibold"><i data-lucide="car" class="w-5 h-5 text-brand-700"></i> Secure Parking</div>
+                    <div class="flex items-center gap-3 p-4 bg-white border border-slate-100 rounded-xl shadow-sm text-sm text-navy-800 font-semibold"><i data-lucide="dumbbell" class="w-5 h-5 text-brand-700"></i> Fitness Room</div>
+                </div>
+            </div>
+
+            <!-- Reviews Listing -->
+            <div class="space-y-6 pt-4 border-t border-slate-100">
+                <div class="flex items-center justify-between gap-4">
+                    <h3 class="text-lg sm:text-xl font-display font-bold text-navy-950">Reviews (<%= property.reviews.length %>)</h3>
+                    <div class="flex items-center gap-1">
+                        <i data-lucide="star" class="w-5 h-5 text-amber-400 fill-amber-400"></i>
+                        <span class="text-sm font-bold text-navy-900"><%= property.rating || '4.5' %> / 5</span>
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <% if (property.reviews && property.reviews.length > 0) { %>
+                        <% property.reviews.forEach(review => { %>
+                            <div class="bg-white p-5 rounded-2xl border border-slate-100 shadow-sm space-y-3 animate-fade-in">
+                                <div class="flex items-center justify-between gap-4">
+                                    <div class="flex items-center gap-2">
+                                        <div class="w-8 h-8 rounded-full bg-brand-50 text-brand-700 flex items-center justify-center font-bold text-xs uppercase">
+                                            <%= review.username.substring(0,2) %>
+                                        </div>
+                                        <span class="text-xs sm:text-sm font-bold text-navy-950"><%= review.username %></span>
+                                    </div>
+                                    <div class="flex items-center gap-1">
+                                        <% for (let i = 1; i <= 5; i++) { %>
+                                            <i data-lucide="star" class="w-3.5 h-3.5 <%= i <= review.rating ? 'text-amber-400 fill-amber-400' : 'text-slate-200' %>"></i>
+                                        <% } %>
+                                        <span class="text-xs text-slate-400 font-bold ml-1"><%= review.rating %>/5</span>
+                                    </div>
+                                </div>
+                                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed font-light"><%= review.comment %></p>
+                                <p class="text-[10px] text-slate-400 flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> <%= new Date(review.createdAt).toLocaleDateString() %></p>
+                            </div>
+                        <% }) %>
+                    <% } else { %>
+                        <div class="text-center py-10 bg-white border border-slate-100 rounded-2xl text-slate-400">
+                            <i data-lucide="message-square-dashed" class="w-10 h-10 mx-auto mb-2 text-slate-300"></i>
+                            <h5 class="text-sm font-bold text-navy-800">No Reviews Yet</h5>
+                            <p class="text-xs mt-0.5">Be the first to share your rental experience!</p>
+                        </div>
+                    <% } %>
+                </div>
+
+                <!-- Add a Review form -->
+                <% if (user) { %>
+                    <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-premium mt-6 space-y-4">
+                        <h4 class="font-display font-bold text-base text-navy-950">Write a Review</h4>
+                        <form id="review-submission-form" action="/properties/<%= property._id %>/reviews" method="POST" class="space-y-4 m-0 p-0 shadow-none max-w-full bg-transparent">
+                            <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-4">
+                                <label class="text-xs font-bold text-navy-800 uppercase tracking-wider">Your Rating Score</label>
+                                <div class="sm:col-span-2 relative">
+                                    <i data-lucide="star" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                                    <select name="rating" required class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200 appearance-none">
+                                        <option value="5">⭐⭐⭐⭐⭐ - 5 Star Excellent</option>
+                                        <option value="4">⭐⭐⭐⭐ - 4 Star Good</option>
+                                        <option value="3">⭐⭐⭐ - 3 Star Average</option>
+                                        <option value="2">⭐⭐ - 2 Star Poor</option>
+                                        <option value="1">⭐ - 1 Star Terrible</option>
+                                    </select>
+                                    <i data-lucide="chevron-down" class="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"></i>
+                                </div>
+                            </div>
+
+                            <div class="flex flex-col space-y-2">
+                                <label class="text-xs font-bold text-navy-800 uppercase tracking-wider">Comment Review</label>
+                                <textarea name="comment" required placeholder="Describe your stay, comfort, location, and recommendations..." class="w-full p-4 h-28 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200 resize-none"></textarea>
+                            </div>
+
+                            <button type="submit" class="px-6 py-2.5 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-1.5 transform active:scale-95">
+                                <i data-lucide="send" class="w-4 h-4"></i> Submit Review
+                            </button>
+                        </form>
+                    </div>
+                <% } else { %>
+                    <div class="p-5 bg-slate-100 border border-slate-200/50 rounded-2xl text-center text-sm text-slate-500 font-semibold flex items-center justify-center gap-1.5">
+                        <i data-lucide="lock" class="w-4 h-4"></i> <a href="/login" class="text-brand-700 hover:underline">Log in</a> to write a review.
+                    </div>
+                <% } %>
+            </div>
+        </div>
+
+        <!-- Right side: Sticky Booking Card (1/3 width) -->
+        <div class="lg:col-span-1 sticky top-24">
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-premium space-y-6">
+                <div>
+                    <h4 class="font-display font-extrabold text-lg text-navy-950">Book This Property</h4>
+                    <p class="text-xs text-slate-400 mt-0.5">Instant booking confirmation with secure checkout.</p>
+                </div>
+
+                <% if (user) { %>
+                    <!-- Reservation Form -->
+                    <form id="booking-creation-form" class="space-y-4 p-0 shadow-none m-0 bg-transparent max-w-full">
+                        <input type="hidden" name="propertyId" value="<%= property._id %>">
+                        
+                        <!-- Check In Date -->
+                        <div class="space-y-1.5">
+                            <label class="block text-[11px] font-bold text-navy-850 uppercase tracking-wider">Select Check-in Date</label>
+                            <div class="relative">
+                                <i data-lucide="calendar" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                                <input type="date" id="booking-date" name="date" required min="<%= new Date().toISOString().split('T')[0] %>" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200">
+                            </div>
+                        </div>
+
+                        <!-- Nights select (calculated dynamically) -->
+                        <div class="space-y-1.5">
+                            <label class="block text-[11px] font-bold text-navy-850 uppercase tracking-wider">Duration of Stay</label>
+                            <div class="relative">
+                                <i data-lucide="clock" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                                <select id="booking-nights" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200 appearance-none">
+                                    <option value="1">1 Night</option>
+                                    <option value="2">2 Nights</option>
+                                    <option value="3" selected>3 Nights</option>
+                                    <option value="5">5 Nights</option>
+                                    <option value="7">7 Nights (Weekly discount)</option>
+                                    <option value="10">10 Nights</option>
+                                    <option value="14">14 Nights</option>
+                                </select>
+                                <i data-lucide="chevron-down" class="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"></i>
+                            </div>
+                        </div>
+
+                        <!-- Price summary sheet -->
+                        <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 space-y-3.5 text-xs text-slate-500 font-semibold" id="booking-summary-sheet">
+                            <div class="flex items-center justify-between">
+                                <span id="nights-calc-label">₹<%= property.price.toLocaleString('en-IN') %> x 3 nights</span>
+                                <span id="nights-total-val" class="text-navy-950 font-bold">₹<%= (property.price * 3).toLocaleString('en-IN') %></span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>Cleaning Service Fee</span>
+                                <span class="text-navy-950 font-bold">₹750</span>
+                            </div>
+                            <div class="flex items-center justify-between">
+                                <span>Premium Insurance Tax</span>
+                                <span class="text-navy-950 font-bold">₹1,200</span>
+                            </div>
+                            <hr class="border-slate-200/50">
+                            <div class="flex items-center justify-between text-sm text-navy-900 font-bold">
+                                <span>Total Booking Price</span>
+                                <span id="booking-final-total" class="text-brand-700 text-base font-extrabold">₹<%= (property.price * 3 + 1950).toLocaleString('en-IN') %></span>
+                            </div>
+                        </div>
+
+                        <!-- Submit Booking button -->
+                        <button type="submit" class="w-full py-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-2 transform active:scale-95">
+                            <i data-lucide="calendar-check" class="w-4.5 h-4.5"></i> Confirm Booking Now
+                        </button>
+                    </form>
+                <% } else { %>
+                    <div class="p-6 bg-slate-50 border border-slate-200/50 rounded-2xl text-center space-y-4">
+                        <i data-lucide="lock" class="w-10 h-10 text-slate-350 mx-auto"></i>
+                        <div class="space-y-1.5">
+                            <h5 class="text-sm font-bold text-navy-900">Reservations Protected</h5>
+                            <p class="text-xs text-slate-400 leading-relaxed">You must register or log in to secure this luxury rental.</p>
+                        </div>
+                        <a href="/login" class="block w-full py-2.5 bg-brand-700 hover:bg-brand-800 text-white text-xs font-bold rounded-xl transition-all duration-200">Log In to Book</a>
+                    </div>
+                <% } %>
+            </div>
+        </div>
+
+    </div>
+</main>
+
+<script>
+    // Gallery switching helper
+    function setGalleryImage(imgUrl, btn) {
+        const activeImg = document.getElementById('active-gallery-image');
+        if (activeImg) {
+            activeImg.src = imgUrl;
+            
+            // Highlight selected button
+            const buttons = btn.parentElement.querySelectorAll('button');
+            buttons.forEach(b => {
+                b.classList.remove('border-brand-700', 'scale-95', 'shadow-md');
+                b.classList.add('border-transparent', 'opacity-75');
+            });
+            
+            btn.classList.add('border-brand-700', 'scale-95', 'shadow-md');
+            btn.classList.remove('border-transparent', 'opacity-75');
+        }
+    }
+
+    // Dynamic calculations sheet
+    const pricePerNight = <%= property.price %>;
+    const nightsSelect = document.getElementById('booking-nights');
+    
+    if (nightsSelect) {
+        nightsSelect.addEventListener('change', () => {
+            const nights = parseInt(nightsSelect.value);
+            const nightsTotal = pricePerNight * nights;
+            const finalTotal = nightsTotal + 750 + 1200; // night total + cleaning + tax
+            
+            document.getElementById('nights-calc-label').textContent = `₹${pricePerNight.toLocaleString('en-IN')} x ${nights} night${nights > 1 ? 's' : ''}`;
+            document.getElementById('nights-total-val').textContent = `₹${nightsTotal.toLocaleString('en-IN')}`;
+            document.getElementById('booking-final-total').textContent = `₹${finalTotal.toLocaleString('en-IN')}`;
+        });
+    }
+
+    // Booking Submission handler
+    const bookingForm = document.getElementById('booking-creation-form');
+    if (bookingForm) {
+        bookingForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const dateVal = document.getElementById('booking-date').value;
+            const propertyIdVal = bookingForm.querySelector('input[name="propertyId"]').value;
+            
+            fetch('/bookings', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    propertyId: propertyIdVal,
+                    date: dateVal,
+                    json: 'true'
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('Your reservation order has been created successfully!', 'success', 'Booking Confirmed');
+                    setTimeout(() => {
+                        window.location.href = '/bookings';
+                    }, 1500);
+                } else {
+                    showToast(data.error || 'Failed to create booking.', 'error');
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showToast('Server connection failed.', 'error');
+            });
+        });
+    }
+
+    // Review submission handler (keeps visual SPA style)
+    const reviewForm = document.getElementById('review-submission-form');
+    if (reviewForm) {
+        reviewForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const ratingVal = reviewForm.querySelector('select[name="rating"]').value;
+            const commentVal = reviewForm.querySelector('textarea[name="comment"]').value;
+            
+            fetch(reviewForm.action, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    rating: ratingVal,
+                    comment: commentVal,
+                    json: 'true'
+                })
+            })
+            .then(res => res.json())
+            .then(data => {
+                if (data.success) {
+                    showToast('Review submitted successfully. Reloading reviews...', 'success');
+                    setTimeout(() => {
+                        window.location.reload();
+                    }, 1000);
+                } else {
+                    showToast(data.error || 'Failed to submit review.', 'error');
+                }
+            })
+            .catch(err => {
+                console.error(err);
+                showToast('Server connection failed.', 'error');
+            });
+        });
+    }
+</script>
+
+<%- include('partials/footer') %>

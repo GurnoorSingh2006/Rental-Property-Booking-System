@@ -1,0 +1,42 @@
+[
+  {
+    "username": "abcd230106",
+    "password": "gurnoor@12",
+    "profile": {
+      "fullName": "abcd230106",
+      "email": "admin@gmail.com",
+      "phone": "9646046199"
+    }
+  },
+  {
+    "username": "abcd230106",
+    "password": "gurnoor@12"
+  },
+  {
+    "username": "gurleensingh",
+    "password": "Gurleen@2108",
+    "profile": {
+      "fullName": "Gurleen Singh",
+      "email": "sgurleen218@gmail.com",
+      "phone": "6284565283"
+    }
+  },
+  {
+    "username": "Gurmannat Singh",
+    "password": "12345678",
+    "profile": {
+      "fullName": "Gurmannat Singh",
+      "email": "",
+      "phone": ""
+    }
+  },
+  {
+    "username": "opkiller2006",
+    "password": "gurnoor@1",
+    "profile": {
+      "fullName": "opkiller2006",
+      "email": "gurnoor0305.becse24@chitkara.edu.in",
+      "phone": ""
+    }
+  }
+]

@@ -1,0 +1,37 @@
+[
+  {
+    "id": 2,
+    "name": "Beach House",
+    "price": 8000
+  },
+  {
+    "id": 3,
+    "name": "Mountain Villa",
+    "price": 7000
+  },
+  {
+    "id": 4,
+    "name": "Sunrise Apartments",
+    "price": 4500
+  },
+  {
+    "id": 5,
+    "name": "Green Valley Flats",
+    "price": 3800
+  },
+  {
+    "id": 6,
+    "name": "Lake View Villa",
+    "price": 9000
+  },
+  {
+    "id": 7,
+    "name": "Student Budget Rooms",
+    "price": 1500
+  },
+  {
+    "id": 8,
+    "name": "Downtown Studio Apartment",
+    "price": 4200
+  }
+]

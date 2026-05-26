@@ -1,0 +1,354 @@
+<%- include('partials/header', { title: 'Admin Control Center | Dream Rentals' }) %>
+<%- include('partials/navbar') %>
+
+<main class="max-w-7xl mx-auto px-4 py-10 flex-1 flex flex-col justify-start animate-fade-in-up">
+    <!-- Admin Header -->
+    <div class="flex items-center gap-4 mb-8">
+        <div class="p-3 bg-amber-50 text-amber-700 rounded-2xl shadow-inner">
+            <i data-lucide="shield" class="w-8 h-8"></i>
+        </div>
+        <div>
+            <h1 class="text-3xl font-display font-bold text-navy-950">Admin Control Center</h1>
+            <p class="text-sm text-slate-500 mt-0.5">Manage rental listings, view customer reservations, and append catalog items.</p>
+        </div>
+    </div>
+
+    <!-- Admin Navigation Tabs -->
+    <div class="flex border-b border-slate-200 mb-8 overflow-x-auto">
+        <button onclick="switchTab('bookings')" id="tab-btn-bookings" class="px-6 py-3 font-semibold text-sm border-b-2 border-brand-700 text-brand-700 whitespace-nowrap outline-none flex items-center gap-2">
+            <i data-lucide="calendar" class="w-4 h-4"></i> Customer Bookings
+        </button>
+        <button onclick="switchTab('properties')" id="tab-btn-properties" class="px-6 py-3 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap outline-none flex items-center gap-2">
+            <i data-lucide="building" class="w-4 h-4"></i> Rental Listings
+        </button>
+        <button onclick="switchTab('add')" id="tab-btn-add" class="px-6 py-3 font-semibold text-sm border-b-2 border-transparent text-slate-500 hover:text-slate-700 whitespace-nowrap outline-none flex items-center gap-2">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i> Add New Rental
+        </button>
+    </div>
+
+    <!-- Tab Content 1: Bookings -->
+    <section id="tab-content-bookings" class="space-y-6">
+        <div class="bg-white border border-slate-100 rounded-3xl shadow-premium overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-100 text-xs font-bold text-navy-800 uppercase tracking-wider">
+                            <th class="p-5">Guest</th>
+                            <th class="p-5">Property</th>
+                            <th class="p-5">Stay Date</th>
+                            <th class="p-5">Created On</th>
+                            <th class="p-5 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-bookings-rows">
+                        <!-- Loading Row -->
+                        <tr id="bookings-loading-row">
+                            <td colspan="5" class="p-12 text-center text-slate-400">
+                                <i data-lucide="loader" class="w-7 h-7 text-brand-700 animate-spin mx-auto mb-2"></i>
+                                <p class="text-xs">Fetching bookings...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab Content 2: Properties -->
+    <section id="tab-content-properties" class="hidden space-y-6">
+        <div class="bg-white border border-slate-100 rounded-3xl shadow-premium overflow-hidden">
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-100 text-xs font-bold text-navy-800 uppercase tracking-wider">
+                            <th class="p-5">Property Name</th>
+                            <th class="p-5">Type / Location</th>
+                            <th class="p-5">Price Rate</th>
+                            <th class="p-5">Specs (Beds/Baths)</th>
+                            <th class="p-5 text-right">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-properties-rows">
+                        <!-- Loading Row -->
+                        <tr id="properties-loading-row">
+                            <td colspan="5" class="p-12 text-center text-slate-400">
+                                <i data-lucide="loader" class="w-7 h-7 text-brand-700 animate-spin mx-auto mb-2"></i>
+                                <p class="text-xs">Fetching properties...</p>
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tab Content 3: Add Rental -->
+    <section id="tab-content-add" class="hidden max-w-3xl bg-white border border-slate-100 rounded-3xl p-6 sm:p-8 shadow-premium space-y-6">
+        <div>
+            <h3 class="text-xl font-display font-bold text-navy-950">Add a New Rental Listing</h3>
+            <p class="text-xs text-slate-405 mt-0.5">Please populate the property schema details and image assets.</p>
+        </div>
+
+        <form id="add-property-form" action="/properties" method="POST" enctype="multipart/form-data" class="grid grid-cols-1 sm:grid-cols-2 gap-4 shadow-none p-0 m-0 bg-transparent">
+            <!-- Name -->
+            <div class="sm:col-span-2 space-y-1">
+                <label class="text-xs font-bold text-navy-800 uppercase tracking-wider">Property Name</label>
+                <input type="text" name="name" required placeholder="E.g. Luxury Malibu Retreat" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 rounded-xl text-sm outline-none">
+            </div>
+
+            <!-- Price -->
+            <div class="space-y-1">
+                <label class="text-xs font-bold text-navy-800 uppercase tracking-wider">Price (₹ / night)</label>
+                <input type="number" name="price" required placeholder="E.g. 15000" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 rounded-xl text-sm outline-none">
+            </div>
+
+            <!-- Type -->
+            <div class="space-y-1">
+                <label class="text-xs font-bold text-navy-800 uppercase tracking-wider">Property Type</label>
+                <select name="type" required class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 rounded-xl text-sm outline-none">
+                    <option value="Villa">Villa</option>
+                    <option value="Cabin">Cabin</option>
+                    <option value="Loft">Loft</option>
+                    <option value="Apartment">Apartment</option>
+                    <option value="Beach House">Beach House</option>
+                    <option value="Penthouse">Penthouse</option>
+                </select>
+            </div>
+
+            <!-- Location -->
+            <div class="space-y-1">
+                <label class="text-xs font-bold text-navy-800 uppercase tracking-wider">Location / City</label>
+                <input type="text" name="location" required placeholder="E.g. Malibu, California" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 rounded-xl text-sm outline-none">
+            </div>
+
+            <!-- Size sqft -->
+            <div class="space-y-1">
+                <label class="text-xs font-bold text-navy-800 uppercase tracking-wider">Total Area (sqft)</label>
+                <input type="number" name="area" placeholder="E.g. 1500" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 rounded-xl text-sm outline-none">
+            </div>
+
+            <!-- Beds -->
+            <div class="space-y-1">
+                <label class="text-xs font-bold text-navy-800 uppercase tracking-wider">Bedrooms Count</label>
+                <input type="number" name="bedrooms" required placeholder="2" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 rounded-xl text-sm outline-none">
+            </div>
+
+            <!-- Baths -->
+            <div class="space-y-1">
+                <label class="text-xs font-bold text-navy-800 uppercase tracking-wider">Bathrooms Count</label>
+                <input type="number" step="0.5" name="bathrooms" required placeholder="2" class="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 rounded-xl text-sm outline-none">
+            </div>
+
+            <!-- Image URLs text fallback (super easy to paste unsplash links!) -->
+            <div class="sm:col-span-2 space-y-1">
+                <label class="text-xs font-bold text-navy-800 uppercase tracking-wider">Image URLs (comma-separated, optional fallback)</label>
+                <textarea name="imageUrls" placeholder="Paste custom URLs here (split by comma)... E.g. https://images.unsplash.com/photo-..." class="w-full px-4 py-2.5 h-16 bg-slate-50 border border-slate-200 focus:border-brand-700 rounded-xl text-sm outline-none resize-none"></textarea>
+            </div>
+
+            <!-- File Upload Input -->
+            <div class="sm:col-span-2 space-y-1">
+                <label class="text-xs font-bold text-navy-800 uppercase tracking-wider">Or Upload Image Files (up to 5)</label>
+                <input type="file" name="images" multiple accept="image/*" class="w-full text-sm text-slate-500 file:mr-4 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-brand-50 file:text-brand-700 hover:file:bg-brand-100 cursor-pointer">
+            </div>
+
+            <!-- Description -->
+            <div class="sm:col-span-2 space-y-1">
+                <label class="text-xs font-bold text-navy-800 uppercase tracking-wider">Description Details</label>
+                <textarea name="description" required placeholder="Explain stay, details, sights nearby..." class="w-full p-4 h-24 bg-slate-50 border border-slate-200 focus:border-brand-700 rounded-xl text-sm outline-none resize-none"></textarea>
+            </div>
+
+            <!-- Submit -->
+            <div class="sm:col-span-2 pt-2">
+                <button type="submit" class="w-full py-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl shadow-md transition-all duration-200 flex items-center justify-center gap-1.5 transform active:scale-95">
+                    <i data-lucide="save" class="w-4.5 h-4.5"></i> Publish Property Listing
+                </button>
+            </div>
+        </form>
+    </section>
+</main>
+
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        loadBookings();
+        loadProperties();
+    });
+
+    // Tab switcher logic
+    function switchTab(tab) {
+        const tabs = ['bookings', 'properties', 'add'];
+        tabs.forEach(t => {
+            document.getElementById(`tab-content-${t}`).classList.add('hidden');
+            const btn = document.getElementById(`tab-btn-${t}`);
+            btn.classList.remove('border-brand-700', 'text-brand-700');
+            btn.classList.add('border-transparent', 'text-slate-500', 'hover:text-slate-700');
+        });
+
+        document.getElementById(`tab-content-${tab}`).classList.remove('hidden');
+        const activeBtn = document.getElementById(`tab-btn-${tab}`);
+        activeBtn.classList.add('border-brand-700', 'text-brand-700');
+        activeBtn.classList.remove('border-transparent', 'text-slate-500', 'hover:text-slate-700');
+    }
+
+    // Load Bookings via AJAX
+    function loadBookings() {
+        const tbody = document.getElementById('admin-bookings-rows');
+        fetch('/bookings/all?sort=date_desc')
+        .then(res => res.json())
+        .then(bookings => {
+            if (bookings.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-12 text-center text-slate-400">No client bookings present.</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            bookings.forEach(b => {
+                const stayDate = new Date(b.date).toLocaleDateString('en-IN', {
+                    year: 'numeric', month: 'short', day: 'numeric'
+                });
+                const createdOn = new Date(b.createdAt).toLocaleDateString('en-IN', {
+                    month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit'
+                });
+
+                html += `
+                    <tr id="booking-row-${b._id}" class="border-b border-slate-100 hover:bg-slate-50/50 transition-colors text-sm text-navy-900">
+                        <td class="p-5 font-bold">${b.username}</td>
+                        <td class="p-5"><a href="/properties/${b.propertyId}" class="text-brand-700 font-semibold hover:underline">${b.propertyName}</a></td>
+                        <td class="p-5 font-medium">${stayDate}</td>
+                        <td class="p-5 text-slate-400 text-xs">${createdOn}</td>
+                        <td class="p-5 text-right">
+                            <button onclick="deleteBookingOrder('${b._id}')" class="p-2 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-xl transition-all duration-200">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+            lucide.createIcons();
+        })
+        .catch(err => {
+            console.error(err);
+            tbody.innerHTML = `<tr><td colspan="5" class="p-12 text-center text-rose-500 font-bold">Failed to load bookings.</td></tr>`;
+        });
+    }
+
+    // Load Properties via AJAX
+    function loadProperties() {
+        const tbody = document.getElementById('admin-properties-rows');
+        fetch('/properties?json=true')
+        .then(res => res.json())
+        .then(properties => {
+            if (properties.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="5" class="p-12 text-center text-slate-400">No properties in database.</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            properties.forEach(p => {
+                html += `
+                    <tr id="property-row-${p._id}" class="border-b border-slate-100 hover:bg-slate-50/50 transition-colors text-sm text-navy-900">
+                        <td class="p-5 font-bold"><a href="/properties/${p._id}" class="hover:text-brand-700 transition-colors">${p.name}</a></td>
+                        <td class="p-5 text-slate-500 font-medium">${p.type} — ${p.location}</td>
+                        <td class="p-5 font-bold text-brand-700">₹${p.price.toLocaleString('en-IN')}</td>
+                        <td class="p-5 text-slate-400 text-xs font-semibold">${p.bedrooms} Beds / ${p.bathrooms} Baths</td>
+                        <td class="p-5 text-right">
+                            <button onclick="deletePropertyItem('${p._id}')" class="p-2 text-rose-500 hover:text-rose-700 hover:bg-rose-50 rounded-xl transition-all duration-200">
+                                <i data-lucide="trash-2" class="w-4 h-4"></i>
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            });
+            tbody.innerHTML = html;
+            lucide.createIcons();
+        })
+        .catch(err => {
+            console.error(err);
+            tbody.innerHTML = `<tr><td colspan="5" class="p-12 text-center text-rose-500 font-bold">Failed to load properties.</td></tr>`;
+        });
+    }
+
+    // Delete Booking AJAX
+    function deleteBookingOrder(id) {
+        if (!confirm("Are you sure you want to delete this booking order?")) return;
+        
+        fetch(`/bookings/${id}`, {
+            method: 'DELETE',
+            headers: { 'Accept': 'application/json' }
+        })
+        .then(res => {
+            if (res.ok) {
+                const row = document.getElementById(`booking-row-${id}`);
+                row.classList.add('opacity-0', 'scale-95', 'duration-300');
+                setTimeout(() => {
+                    row.remove();
+                    showToast('Booking order deleted.', 'success');
+                }, 300);
+            } else {
+                showToast('Failed to delete booking.', 'error');
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            showToast('Server connection failed.', 'error');
+        });
+    }
+
+    // Delete Property AJAX
+    function deletePropertyItem(id) {
+        if (!confirm("Are you sure you want to delete this property? This action is permanent!")) return;
+        
+        fetch(`/properties/${id}`, {
+            method: 'DELETE',
+            headers: { 'Accept': 'application/json' }
+        })
+        .then(res => {
+            if (res.ok) {
+                const row = document.getElementById(`property-row-${id}`);
+                row.classList.add('opacity-0', 'scale-95', 'duration-300');
+                setTimeout(() => {
+                    row.remove();
+                    showToast('Property deleted successfully.', 'success');
+                }, 300);
+            } else {
+                showToast('Failed to delete property.', 'error');
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            showToast('Server connection failed.', 'error');
+        });
+    }
+
+    // Add Property Form handler
+    const addForm = document.getElementById('add-property-form');
+    addForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        
+        const formData = new FormData(addForm);
+        formData.append('json', 'true');
+        
+        fetch(addForm.action, {
+            method: 'POST',
+            body: formData,
+            headers: { 'Accept': 'application/json' }
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                showToast('Property published successfully!', 'success', 'Listed!');
+                addForm.reset();
+                loadProperties(); // Refresh properties tab
+                switchTab('properties'); // Go to properties list
+            } else {
+                showToast(data.error || 'Failed to list property.', 'error');
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            showToast('Server connection failed.', 'error');
+        });
+    });
+</script>
+
+<%- include('partials/footer') %>

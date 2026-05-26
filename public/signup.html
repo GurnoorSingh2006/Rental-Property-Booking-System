@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Sign Up</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="auth-container">
+    <h1>Create Account</h1>
+
+    <form action="/auth/signup" method="POST" id="signupForm">
+        <label>Username</label><br>
+        <input type="text" name="username" placeholder="Enter your username" required>
+
+        <br><br>
+
+        <label>Email</label><br>
+        <input type="email" name="email" placeholder="Enter your email" required>
+
+        <br><br>
+
+        <label>Password</label><br>
+        <input type="password" name="password" id="password" placeholder="Enter your password" required>
+
+        <br><br>
+
+        <label>Confirm Password</label><br>
+        <input type="password" name="confirmPassword" id="confirmPassword" placeholder="Confirm your password" required>
+        <p id="error-message" style="color: red; display: none;">Passwords do not match!</p>
+
+        <br><br>
+
+        <button type="submit" style="width: 100%;">Sign Up</button>
+    </form>
+
+    <script>
+        document.getElementById('signupForm').onsubmit = function(e) {
+            const password = document.getElementById('password').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            const errorMessage = document.getElementById('error-message');
+
+            if (password !== confirmPassword) {
+                e.preventDefault();
+                errorMessage.style.display = 'block';
+                return false;
+            }
+            errorMessage.style.display = 'none';
+        };
+    </script>
+
+    <br>
+    <p>Already have an account? <a href="login.html">Login</a></p>
+    <p><a href="/">Back to Home</a></p>
+</div>
+
+</body>
+</html>

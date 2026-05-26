@@ -1,0 +1,166 @@
+<footer class="bg-navy-950 text-slate-300 pt-16 pb-8 mt-auto border-t border-slate-900">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+            <!-- Brand Info Column -->
+            <div class="flex flex-col space-y-4">
+                <a href="/" class="flex items-center gap-2 group w-max">
+                    <div class="p-2 bg-brand-700 text-white rounded-lg">
+                        <i data-lucide="home" class="w-4 h-4"></i>
+                    </div>
+                    <span class="font-display font-bold text-xl text-white tracking-tight">
+                        Dream<span class="text-brand-500 font-extrabold">Rentals</span>
+                    </span>
+                </a>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                    Find and book your perfect stay in handpicked, premium properties worldwide. We guarantee luxury, comfort, and direct, verified support.
+                </p>
+                <div class="flex space-x-3 pt-2">
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-900 hover:bg-brand-700 text-slate-400 hover:text-white transition-all duration-300">
+                        <i data-lucide="facebook" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-900 hover:bg-brand-700 text-slate-400 hover:text-white transition-all duration-300">
+                        <i data-lucide="twitter" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-900 hover:bg-brand-700 text-slate-400 hover:text-white transition-all duration-300">
+                        <i data-lucide="instagram" class="w-4 h-4"></i>
+                    </a>
+                    <a href="#" class="w-10 h-10 flex items-center justify-center rounded-xl bg-slate-900 hover:bg-brand-700 text-slate-400 hover:text-white transition-all duration-300">
+                        <i data-lucide="linkedin" class="w-4 h-4"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Quick Links -->
+            <div>
+                <h4 class="font-display font-semibold text-white mb-6 text-sm uppercase tracking-wider">Quick Links</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="/" class="hover:text-brand-500 hover:underline transition-colors duration-200">Home</a></li>
+                    <li><a href="/#properties-section" class="hover:text-brand-500 hover:underline transition-colors duration-200">Properties Catalog</a></li>
+                    <li><a href="/bookings" class="hover:text-brand-500 hover:underline transition-colors duration-200">My Booking Orders</a></li>
+                    <li><a href="/chat" class="hover:text-brand-500 hover:underline transition-colors duration-200">Live Support Chat</a></li>
+                </ul>
+            </div>
+
+            <!-- Property Types -->
+            <div>
+                <h4 class="font-display font-semibold text-white mb-6 text-sm uppercase tracking-wider">Property Types</h4>
+                <ul class="space-y-3 text-sm">
+                    <li><a href="/#properties-section" onclick="setFilterType('Villa')" class="hover:text-brand-500 hover:underline transition-colors duration-200">Luxury Villas</a></li>
+                    <li><a href="/#properties-section" onclick="setFilterType('Cabin')" class="hover:text-brand-500 hover:underline transition-colors duration-200">Cozy Mountain Cabins</a></li>
+                    <li><a href="/#properties-section" onclick="setFilterType('Apartment')" class="hover:text-brand-500 hover:underline transition-colors duration-200">Modern Apartments</a></li>
+                    <li><a href="/#properties-section" onclick="setFilterType('Loft')" class="hover:text-brand-500 hover:underline transition-colors duration-200">Downtown Lofts</a></li>
+                </ul>
+            </div>
+
+            <!-- Contact Info -->
+            <div class="space-y-4">
+                <h4 class="font-display font-semibold text-white mb-6 text-sm uppercase tracking-wider">Contact support</h4>
+                <ul class="space-y-3.5 text-sm text-slate-400">
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="map-pin" class="w-5 h-5 text-brand-500 flex-shrink-0 mt-0.5"></i>
+                        <span>102 Ocean Drive, Malibu, CA 90265</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i data-lucide="phone" class="w-5 h-5 text-brand-500 flex-shrink-0"></i>
+                        <span>+1 (555) 019-2834</span>
+                    </li>
+                    <li class="flex items-center gap-2.5">
+                        <i data-lucide="mail" class="w-5 h-5 text-brand-500 flex-shrink-0"></i>
+                        <span>support@dreamrentals.com</span>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <hr class="border-slate-900 my-8">
+
+        <!-- Copyright -->
+        <div class="flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 space-y-4 sm:space-y-0">
+            <span>&copy; 2026 Dream Rentals. All rights reserved.</span>
+            <div class="flex space-x-6">
+                <a href="#" class="hover:text-brand-500 transition-colors duration-200">Privacy Policy</a>
+                <a href="#" class="hover:text-brand-500 transition-colors duration-200">Terms of Service</a>
+                <a href="#" class="hover:text-brand-500 transition-colors duration-200">Sitemap</a>
+            </div>
+        </div>
+    </div>
+</footer>
+
+<!-- Toast Element -->
+<div id="toast-notification" class="fixed bottom-5 right-5 z-[9999] translate-y-12 opacity-0 pointer-events-none transition-all duration-300 max-w-sm glass-panel shadow-2xl rounded-2xl p-4 border flex items-start gap-3">
+    <div id="toast-icon-container" class="p-2 rounded-xl text-white">
+        <i data-lucide="info" id="toast-icon" class="w-5 h-5"></i>
+    </div>
+    <div class="flex-1">
+        <h5 id="toast-title" class="font-display font-semibold text-sm text-navy-950">Message</h5>
+        <p id="toast-msg" class="text-xs text-slate-500 mt-0.5">Details here...</p>
+    </div>
+    <button onclick="hideToast()" class="text-slate-400 hover:text-slate-600 transition-colors"><i data-lucide="x" class="w-4 h-4"></i></button>
+</div>
+
+<!-- Lucide Icon Trigger Script -->
+<script>
+    // Initialize Lucide Icons
+    lucide.createIcons();
+    
+    // Quick Helper for categories click
+    function setFilterType(type) {
+        const typeSelect = document.querySelector('select[name="type"]');
+        if (typeSelect) {
+            typeSelect.value = type;
+            // Trigger filter submit if on home page
+            const filterForm = document.querySelector('.filter-form');
+            if (filterForm) {
+                // Let the script on home handle it
+                filterForm.dispatchEvent(new Event('submit'));
+            }
+        }
+    }
+
+    // Modern Toast Notification Utility
+    let toastTimeout;
+    function showToast(message, type = 'success', title = '') {
+        const toast = document.getElementById('toast-notification');
+        const iconContainer = document.getElementById('toast-icon-container');
+        const icon = document.getElementById('toast-icon');
+        const titleEl = document.getElementById('toast-title');
+        const msgEl = document.getElementById('toast-msg');
+        
+        clearTimeout(toastTimeout);
+        
+        // Style types
+        if (type === 'success') {
+            iconContainer.className = 'p-2 bg-emerald-500 text-white rounded-xl';
+            icon.setAttribute('data-lucide', 'check-circle');
+            titleEl.textContent = title || 'Success';
+            toast.className = toast.className.replace(/border-[a-z]+/g, '') + ' border-emerald-100';
+        } else if (type === 'error') {
+            iconContainer.className = 'p-2 bg-rose-500 text-white rounded-xl';
+            icon.setAttribute('data-lucide', 'x-circle');
+            titleEl.textContent = title || 'Error';
+            toast.className = toast.className.replace(/border-[a-z]+/g, '') + ' border-rose-100';
+        } else {
+            iconContainer.className = 'p-2 bg-brand-500 text-white rounded-xl';
+            icon.setAttribute('data-lucide', 'info');
+            titleEl.textContent = title || 'Notification';
+            toast.className = toast.className.replace(/border-[a-z]+/g, '') + ' border-brand-100';
+        }
+        
+        msgEl.textContent = message;
+        lucide.createIcons();
+        
+        // Animate in
+        toast.classList.remove('translate-y-12', 'opacity-0', 'pointer-events-none');
+        
+        toastTimeout = setTimeout(() => {
+            hideToast();
+        }, 4000);
+    }
+    
+    function hideToast() {
+        const toast = document.getElementById('toast-notification');
+        toast.classList.add('translate-y-12', 'opacity-0', 'pointer-events-none');
+    }
+</script>
+</body>
+</html>

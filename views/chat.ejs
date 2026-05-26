@@ -1,0 +1,249 @@
+<%- include('partials/header', { title: 'Live Support Chat | Dream Rentals' }) %>
+<%- include('partials/navbar') %>
+
+<main class="max-w-4xl mx-auto px-4 py-10 flex-1 flex flex-col justify-center animate-fade-in-up">
+    <!-- Chat Widget Panel -->
+    <div class="glass-panel shadow-2xl rounded-3xl border border-slate-200/60 overflow-hidden flex flex-col h-[650px]">
+        <!-- Chat Header -->
+        <div class="bg-navy-950 text-white p-5 flex items-center justify-between border-b border-slate-800">
+            <div class="flex items-center gap-3.5">
+                <div class="w-12 h-12 bg-brand-700 text-white rounded-2xl flex items-center justify-center shadow-lg relative">
+                    <i data-lucide="headset" class="w-6 h-6"></i>
+                    <!-- Active status ring -->
+                    <span class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-500 rounded-full ring-2 ring-navy-950"></span>
+                </div>
+                <div>
+                    <h3 class="font-display font-bold text-base leading-tight">Live Support Team</h3>
+                    <p class="text-xs text-emerald-400 font-semibold flex items-center gap-1 mt-0.5">
+                        <span class="inline-block w-1.5 h-1.5 bg-emerald-400 rounded-full animate-ping"></span> Agents Online Now
+                    </p>
+                </div>
+            </div>
+            
+            <a href="/" class="text-xs font-semibold text-slate-400 hover:text-white px-3 py-1.5 bg-white/5 rounded-xl transition-all duration-200">
+                Close Chat
+            </a>
+        </div>
+
+        <!-- Messages Area -->
+        <div id="messages-container" class="flex-1 overflow-y-auto p-6 space-y-4 bg-slate-50/50">
+            <!-- Loading state -->
+            <div id="chat-loading" class="text-center py-20 text-slate-400">
+                <i data-lucide="loader" class="w-8 h-8 text-brand-700 animate-spin mx-auto mb-2"></i>
+                <p class="text-xs">Loading chat logs...</p>
+            </div>
+        </div>
+
+        <!-- Chat Form Input -->
+        <div class="p-4 bg-white border-t border-slate-100">
+            <form id="chat-form" class="flex gap-2.5 max-w-full shadow-none p-0 m-0 bg-transparent">
+                <input type="text" id="msg-input" placeholder="Type your inquiry here..." autocomplete="off" required class="flex-1 px-4 py-3 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-2xl text-sm outline-none transition-all duration-200">
+                <button type="submit" class="px-5 py-3 bg-brand-700 hover:bg-brand-800 text-white rounded-2xl shadow-md hover:shadow-lg transition-all duration-200 flex items-center justify-center gap-1.5 transform active:scale-95">
+                    <span>Send</span> <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+</main>
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+    const socket = io();
+    const currentUsername = "<%= user.username %>";
+
+    // Let the server know we joined
+    socket.emit('join', currentUsername);
+
+    const form = document.getElementById('chat-form');
+    const input = document.getElementById('msg-input');
+    const messagesBox = document.getElementById('messages-container');
+    const loadingEl = document.getElementById('chat-loading');
+
+    // Helper to create and append message bubble HTML
+    function appendMessageBubble(user, text, animate = true, createdAt = new Date()) {
+        const isSelf = user.toLowerCase() === currentUsername.toLowerCase();
+        
+        // Remove loading state if present
+        if (loadingEl) loadingEl.style.display = 'none';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = `flex ${isSelf ? 'justify-end' : 'justify-start'} w-full ${animate ? 'animate-fade-in-up' : ''}`;
+
+        const bubble = document.createElement('div');
+        bubble.className = `max-w-[70%] rounded-2xl p-4 text-sm shadow-sm ${
+            isSelf 
+            ? 'bg-gradient-to-r from-brand-700 to-indigo-600 text-white rounded-tr-none' 
+            : 'bg-white border border-slate-100 text-navy-950 rounded-tl-none'
+        }`;
+
+        // Format timestamp
+        const date = new Date(createdAt);
+        const timeStr = date.toLocaleTimeString('en-IN', {
+            hour: '2-digit',
+            minute: '2-digit',
+            hour12: true
+        });
+
+        // Meta info label
+        const meta = document.createElement('div');
+        meta.className = `text-[10px] font-bold mb-1.5 flex items-center justify-between gap-3 ${
+            isSelf ? 'text-brand-200' : 'text-slate-400'
+        }`;
+        
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = isSelf ? 'You' : user;
+        
+        const timeSpan = document.createElement('span');
+        timeSpan.className = `text-[9px] font-normal opacity-80`;
+        timeSpan.textContent = timeStr;
+
+        if (isSelf) {
+            meta.appendChild(timeSpan);
+            meta.appendChild(nameSpan);
+        } else {
+            meta.appendChild(nameSpan);
+            meta.appendChild(timeSpan);
+        }
+
+        const body = document.createElement('p');
+        body.className = 'leading-relaxed break-words';
+        body.textContent = text;
+
+        bubble.appendChild(meta);
+        bubble.appendChild(body);
+        wrapper.appendChild(bubble);
+        messagesBox.appendChild(wrapper);
+
+        // Scroll to bottom
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+    }
+
+    // Play dual-tone synthetic premium chime sound using Web Audio API
+    function playNotificationSound() {
+        try {
+            const ctx = new (window.AudioContext || window.webkitAudioContext)();
+            
+            const osc1 = ctx.createOscillator();
+            const gain1 = ctx.createGain();
+            osc1.type = 'sine';
+            osc1.frequency.setValueAtTime(587.33, ctx.currentTime); // D5
+            gain1.gain.setValueAtTime(0.08, ctx.currentTime);
+            gain1.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.3);
+            
+            const osc2 = ctx.createOscillator();
+            const gain2 = ctx.createGain();
+            osc2.type = 'sine';
+            osc2.frequency.setValueAtTime(880.00, ctx.currentTime + 0.08); // A5
+            gain2.gain.setValueAtTime(0, ctx.currentTime);
+            gain2.gain.setValueAtTime(0.08, ctx.currentTime + 0.08);
+            gain2.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.4);
+            
+            osc1.connect(gain1);
+            gain1.connect(ctx.destination);
+            osc2.connect(gain2);
+            gain2.connect(ctx.destination);
+            
+            osc1.start();
+            osc1.stop(ctx.currentTime + 0.35);
+            osc2.start(ctx.currentTime + 0.08);
+            osc2.stop(ctx.currentTime + 0.45);
+        } catch (e) {
+            console.error('AudioContext sound blocked or error:', e);
+        }
+    }
+
+    // Dynamic browser tab title and notifications helper
+    let unreadCount = 0;
+    let isTabFocused = true;
+    let titleInterval = null;
+
+    window.addEventListener('focus', () => {
+        isTabFocused = true;
+        unreadCount = 0;
+        clearInterval(titleInterval);
+        titleInterval = null;
+        document.title = 'Live Support Chat | Dream Rentals';
+    });
+
+    window.addEventListener('blur', () => {
+        isTabFocused = false;
+    });
+
+    // Request notifications permission on page load
+    if ('Notification' in window && Notification.permission === 'default') {
+        Notification.requestPermission();
+    }
+
+    function triggerIncomingNotification(user, text) {
+        // Play notification sound
+        playNotificationSound();
+
+        // Flash browser tab title if not focused
+        if (!isTabFocused) {
+            unreadCount++;
+            clearInterval(titleInterval);
+            let showFlashedTitle = true;
+            titleInterval = setInterval(() => {
+                document.title = showFlashedTitle 
+                    ? `💬 (${unreadCount}) New Message!` 
+                    : 'Live Support Chat | Dream Rentals';
+                showFlashedTitle = !showFlashedTitle;
+            }, 1000);
+
+            // Display standard HTML5 browser push notification
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification(`Support Chat - ${user}`, {
+                    body: text,
+                    icon: '/favicon.ico'
+                });
+            }
+        }
+    }
+
+    form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (input.value.trim()) {
+            socket.emit('chatMessage', input.value.trim());
+            input.value = '';
+        }
+    });
+
+    // Receive historical chats
+    socket.on('chatHistory', (history) => {
+        if (loadingEl) loadingEl.style.display = 'none';
+        messagesBox.innerHTML = ''; // clear loading state
+        
+        if (history.length === 0) {
+            messagesBox.innerHTML = `
+                <div class="text-center py-20 text-slate-400" id="chat-empty-msg">
+                    <i data-lucide="message-square" class="w-10 h-10 text-slate-350 mx-auto mb-2"></i>
+                    <h5 class="text-sm font-bold text-navy-800">Support Session Started</h5>
+                    <p class="text-xs">Type a message below to connect with an agent.</p>
+                </div>
+            `;
+            lucide.createIcons();
+            return;
+        }
+
+        history.forEach(msg => {
+            appendMessageBubble(msg.username, msg.text, false, msg.createdAt);
+        });
+        messagesBox.scrollTop = messagesBox.scrollHeight;
+    });
+
+    // Receive incoming message
+    socket.on('message', (msg) => {
+        // Clear empty state message if present
+        const emptyMsg = document.getElementById('chat-empty-msg');
+        if (emptyMsg) emptyMsg.style.display = 'none';
+
+        appendMessageBubble(msg.user, msg.text, true, msg.createdAt);
+
+        // Notify client if message is not sent by themselves
+        if (msg.user.toLowerCase() !== currentUsername.toLowerCase()) {
+            triggerIncomingNotification(msg.user, msg.text);
+        }
+    });
+</script>
+
+<%- include('partials/footer') %>

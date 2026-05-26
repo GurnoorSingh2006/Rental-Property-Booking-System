@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Book Property</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="top-nav">
+    <a href="/" class="button button-secondary">Back to Home</a>
+</div>
+
+<div class="container">
+    <div class="auth-container">
+        <h1>Book Property</h1>
+
+        <form action="/bookings" method="POST">
+            <label>Your Name</label><br>
+            <input type="text" name="name" id="userName" required>
+
+            <br><br>
+
+            <label>Select Property</label><br>
+            <select name="propertyId" id="propertySelect" required>
+            </select>
+
+            <br><br>
+
+            <label>Booking Date</label><br>
+            <input type="date" name="date" required>
+
+            <br><br>
+
+            <button type="submit" style="width: 100%;">Confirm Booking</button>
+        </form>
+    </div>
+</div>
+
+<script>
+    fetch("/auth/api/me")
+        .then(res => res.json())
+        .then(user => {
+            if (user && user.profile && user.profile.fullName) {
+                document.getElementById("userName").value = user.profile.fullName;
+            } else if (user && user.username) {
+                document.getElementById("userName").value = user.username;
+            }
+        })
+        .catch(() => {});
+
+    const urlParams = new URLSearchParams(window.location.search);
+    const preSelectedId = urlParams.get('id');
+
+    fetch("/properties?json=true")
+        .then(res => res.json())
+        .then(data => {
+            const select = document.getElementById("propertySelect");
+            select.innerHTML = data.map(p => `
+                <option value="${p._id}" ${p._id === preSelectedId ? 'selected' : ''}>
+                    ${p.name} (₹${p.price})
+                </option>
+            `).join("");
+        });
+</script>
+
+</body>
+</html>

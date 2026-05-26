@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Login</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    
+<div class="auth-container">
+    <h1>User Login</h1>
+
+    <form action="/auth/login" method="POST">
+        <label>Username</label><br>
+        <input type="text" name="username" placeholder="Enter your username" required>
+
+        <br><br>
+
+        <label>Password</label><br>
+        <input type="password" name="password" placeholder="Enter your password" required>
+
+        <br><br>
+
+        <button type="submit" style="width: 100%;">Login</button>
+    </form>
+
+    <br>
+    <p>Don't have an account? <a href="signup.html">Create New Account</a></p>
+    <p><a href="/">Back to Home</a></p>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,597 @@
+<%- include('partials/header', { title: 'Dream Rentals | Find Your Perfect Stay' }) %>
+<%- include('partials/navbar') %>
+
+<!-- Hero Section -->
+<section class="relative min-h-[70vh] flex items-center justify-center bg-slate-900 text-white overflow-hidden py-20 px-4">
+    <!-- Hero Background Image with Overlay -->
+    <div class="absolute inset-0 z-0">
+        <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1600" alt="Premium Villa" class="w-full h-full object-cover object-center opacity-40 transform scale-105 animate-pulse-soft">
+        <div class="absolute inset-0 bg-gradient-to-t from-navy-950 via-navy-900/60 to-transparent"></div>
+    </div>
+    
+    <!-- Hero Content -->
+    <div class="relative z-10 max-w-5xl mx-auto text-center space-y-8 animate-fade-in-up">
+        <div class="space-y-4">
+            <span class="inline-flex items-center gap-1.5 px-4 py-1.5 bg-brand-700/25 border border-brand-500/30 rounded-full text-brand-300 text-xs sm:text-sm font-semibold uppercase tracking-wider">
+                <i data-lucide="sparkles" class="w-4 h-4"></i> Premium Vacation Rentals
+            </span>
+            <h1 class="text-4xl sm:text-5xl md:text-6xl font-display font-bold leading-tight tracking-tight text-white">
+                Find Your Perfect <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-300 via-brand-400 to-indigo-300 font-extrabold">Dream Stay</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-sm sm:text-base md:text-lg text-slate-300 leading-relaxed font-light">
+                Handpicked luxury villas, cozy cabins, and modern lofts curated for your comfort. Explore stunning destinations and book instantly.
+            </p>
+        </div>
+
+        <div class="flex flex-wrap justify-center gap-4">
+            <a href="#properties-section" class="px-8 py-3.5 bg-brand-700 hover:bg-brand-800 text-white font-semibold rounded-xl shadow-lg transition-all duration-300 transform hover:-translate-y-0.5">
+                Explore Rentals
+            </a>
+            <a href="/chat" class="px-8 py-3.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold rounded-xl transition-all duration-300 backdrop-blur-md">
+                Talk to Support
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- Main Container -->
+<main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-16 sm:-mt-24 relative z-20 pb-20">
+
+    <!-- Search & Filter Card Section -->
+    <section class="glass-panel shadow-2xl rounded-2xl sm:rounded-3xl p-6 sm:p-8 animate-fade-in-up transition-all duration-300 border border-slate-200/60 mb-20">
+        <div class="mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div>
+                <h3 class="text-xl font-display font-bold text-navy-950">Search & Filter properties</h3>
+                <p class="text-xs sm:text-sm text-slate-500">Fine-tune your requirements to find the ideal match.</p>
+            </div>
+            
+            <!-- Quick search clear -->
+            <button onclick="resetFilters()" class="text-xs font-semibold text-slate-400 hover:text-brand-700 flex items-center gap-1.5 transition-colors self-end md:self-auto">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Reset Filters
+            </button>
+        </div>
+        
+        <form id="main-filter-form" action="/properties" method="GET" class="filter-form grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Search Text -->
+            <div class="relative">
+                <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider mb-2">Search Query</label>
+                <div class="relative">
+                    <i data-lucide="search" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                    <input type="text" name="search" placeholder="E.g. ocean, luxury..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200">
+                </div>
+            </div>
+
+            <!-- Location -->
+            <div class="relative">
+                <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider mb-2">Location</label>
+                <div class="relative">
+                    <i data-lucide="map-pin" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                    <input type="text" name="location" placeholder="E.g. Aspen, Goa..." class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200">
+                </div>
+            </div>
+
+            <!-- Type -->
+            <div>
+                <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider mb-2">Property Type</label>
+                <div class="relative">
+                    <i data-lucide="home" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                    <select name="type" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200 appearance-none">
+                        <option value="all">All Types</option>
+                        <option value="Villa">Villa</option>
+                        <option value="Cabin">Cabin</option>
+                        <option value="Loft">Loft</option>
+                        <option value="Apartment">Apartment</option>
+                        <option value="Beach House">Beach House</option>
+                        <option value="Penthouse">Penthouse</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"></i>
+                </div>
+            </div>
+
+            <!-- Bedrooms -->
+            <div>
+                <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider mb-2">Bedrooms</label>
+                <div class="relative">
+                    <i data-lucide="bed" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                    <select name="bedrooms" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200 appearance-none">
+                        <option value="">Any</option>
+                        <option value="1">1+ Bedrooms</option>
+                        <option value="2">2+ Bedrooms</option>
+                        <option value="3">3+ Bedrooms</option>
+                        <option value="4">4+ Bedrooms</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"></i>
+                </div>
+            </div>
+
+            <!-- Min Price -->
+            <div>
+                <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider mb-2">Min Price (₹)</label>
+                <div class="relative">
+                    <i data-lucide="dollar-sign" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                    <input type="number" name="minPrice" placeholder="No Limit" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200">
+                </div>
+            </div>
+
+            <!-- Max Price -->
+            <div>
+                <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider mb-2">Max Price (₹)</label>
+                <div class="relative">
+                    <i data-lucide="dollar-sign" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                    <input type="number" name="maxPrice" placeholder="No Limit" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200">
+                </div>
+            </div>
+
+            <!-- Sort By -->
+            <div>
+                <label class="block text-xs font-bold text-navy-800 uppercase tracking-wider mb-2">Sort By</label>
+                <div class="relative">
+                    <i data-lucide="sliders-horizontal" class="absolute left-3.5 top-1/2 -translate-y-1/2 w-4.5 h-4.5 text-slate-400"></i>
+                    <select name="sort" class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 focus:border-brand-700 focus:ring-2 focus:ring-brand-100 rounded-xl text-sm outline-none transition-all duration-200 appearance-none">
+                        <option value="newest">Newest First</option>
+                        <option value="price_asc">Price: Low to High</option>
+                        <option value="price_desc">Price: High to Low</option>
+                        <option value="name_asc">Name: A-Z</option>
+                        <option value="name_desc">Name: Z-A</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="absolute right-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400 pointer-events-none"></i>
+                </div>
+            </div>
+
+            <!-- Submit Button -->
+            <div class="flex items-end">
+                <button type="submit" class="w-full py-3 bg-brand-700 hover:bg-brand-800 text-white font-bold rounded-xl shadow-md hover:shadow-lg hover:shadow-brand-700/10 transition-all duration-200 flex items-center justify-center gap-2 transform active:scale-95">
+                    <i data-lucide="search" class="w-4 h-4"></i> Apply Filters
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Featured Cities Section -->
+    <section class="mb-20">
+        <div class="text-center md:text-left mb-10">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-navy-950">Explore Popular Cities</h2>
+            <p class="text-sm text-slate-500 mt-1">Browse premium properties in the world's most sought-after locations.</p>
+        </div>
+        
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Goa -->
+            <div onclick="selectCity('Goa')" class="group relative h-64 rounded-2xl overflow-hidden shadow-premium hover:shadow-premium-hover transition-all duration-500 cursor-pointer transform hover:-translate-y-1">
+                <img src="https://images.unsplash.com/photo-1571536802807-30451e3955d8?w=500" alt="Goa" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-900/35 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 text-white">
+                    <span class="text-xs uppercase tracking-wider text-brand-300 font-bold">India</span>
+                    <h4 class="text-lg font-bold font-display mt-0.5">Goa Beachfront</h4>
+                </div>
+            </div>
+            
+            <!-- Aspen -->
+            <div onclick="selectCity('Aspen')" class="group relative h-64 rounded-2xl overflow-hidden shadow-premium hover:shadow-premium-hover transition-all duration-500 cursor-pointer transform hover:-translate-y-1">
+                <img src="https://images.unsplash.com/photo-1548777123-e216912df7d8?w=500" alt="Aspen" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-900/35 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 text-white">
+                    <span class="text-xs uppercase tracking-wider text-brand-300 font-bold">Colorado, USA</span>
+                    <h4 class="text-lg font-bold font-display mt-0.5">Aspen Mountains</h4>
+                </div>
+            </div>
+
+            <!-- New York -->
+            <div onclick="selectCity('New York')" class="group relative h-64 rounded-2xl overflow-hidden shadow-premium hover:shadow-premium-hover transition-all duration-500 cursor-pointer transform hover:-translate-y-1">
+                <img src="https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?w=500" alt="New York" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-900/35 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 text-white">
+                    <span class="text-xs uppercase tracking-wider text-brand-300 font-bold">New York, USA</span>
+                    <h4 class="text-lg font-bold font-display mt-0.5">Manhattan Lofts</h4>
+                </div>
+            </div>
+
+            <!-- Paris -->
+            <div onclick="selectCity('Paris')" class="group relative h-64 rounded-2xl overflow-hidden shadow-premium hover:shadow-premium-hover transition-all duration-500 cursor-pointer transform hover:-translate-y-1">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=500" alt="Paris" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110">
+                <div class="absolute inset-0 bg-gradient-to-t from-navy-950/85 via-navy-900/35 to-transparent"></div>
+                <div class="absolute bottom-5 left-5 text-white">
+                    <span class="text-xs uppercase tracking-wider text-brand-300 font-bold">France</span>
+                    <h4 class="text-lg font-bold font-display mt-0.5">Parisian Suites</h4>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us Section -->
+    <section id="why-choose-us" class="mb-20 py-8">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-navy-950">Why Choose Dream Rentals?</h2>
+            <p class="text-sm text-slate-500 mt-1 max-w-lg mx-auto">We redefine vacation lodging with unparalleled support and luxury.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Item 1 -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 text-center space-y-4">
+                <div class="w-14 h-14 bg-brand-50 text-brand-700 rounded-2xl flex items-center justify-center mx-auto">
+                    <i data-lucide="shield-check" class="w-7 h-7"></i>
+                </div>
+                <h4 class="font-display font-bold text-lg text-navy-950">Fully Verified Listings</h4>
+                <p class="text-sm text-slate-500 leading-relaxed">
+                    Every villa and cabin undergoes a 50-point inspection to ensure that what you see online matches the reality exactly.
+                </p>
+            </div>
+            
+            <!-- Item 2 -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 text-center space-y-4">
+                <div class="w-14 h-14 bg-emerald-50 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto">
+                    <i data-lucide="credit-card" class="w-7 h-7"></i>
+                </div>
+                <h4 class="font-display font-bold text-lg text-navy-950">Secure Direct Payments</h4>
+                <p class="text-sm text-slate-500 leading-relaxed">
+                    Rest easy with encrypted secure checkout, clear cancellation policies, and transparent pricing with no hidden charges.
+                </p>
+            </div>
+            
+            <!-- Item 3 -->
+            <div class="bg-white p-8 rounded-2xl border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 text-center space-y-4">
+                <div class="w-14 h-14 bg-purple-50 text-purple-600 rounded-2xl flex items-center justify-center mx-auto">
+                    <i data-lucide="headset" class="w-7 h-7"></i>
+                </div>
+                <h4 class="font-display font-bold text-lg text-navy-950">24/7 Live Agent Chat</h4>
+                <p class="text-sm text-slate-500 leading-relaxed">
+                    Connect instantly with our dedicated support agents via real-time dashboard messaging. We are always ready to assist you.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Popular Properties / Search Catalog Section -->
+    <section id="properties-section" class="scroll-mt-24 mb-20">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+            <div class="text-center md:text-left">
+                <h2 class="text-2xl sm:text-3xl font-display font-bold text-navy-950">Popular Property Catalog</h2>
+                <p class="text-sm text-slate-500 mt-1">Discover luxury homes rated highly by previous guests.</p>
+            </div>
+            <div class="flex items-center justify-center gap-2">
+                <span class="text-xs text-slate-400 font-semibold" id="property-count-label">Showing <%= properties.length %> properties</span>
+            </div>
+        </div>
+
+        <!-- Properties Grid -->
+        <div class="property-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="properties-list-container">
+            <% if (properties.length > 0) { %>
+                <% properties.forEach(p => { %>
+                    <!-- Property Card Container -->
+                    <div class="property-card-container animate-fade-in-up" data-property-id="<%= p._id %>">
+                        <div class="property-card bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-premium hover:shadow-premium-hover flex flex-col h-full transform hover:-translate-y-1 transition-all duration-300 group">
+                            <!-- Image Section -->
+                            <div class="relative zoom-img-container h-52 overflow-hidden bg-slate-100">
+                                <% if (p.images && p.images.length > 0) { %>
+                                    <img src="<%= p.images[0] %>" alt="<%= p.name %>" class="w-full h-full object-cover">
+                                <% } else { %>
+                                    <div class="w-full h-full flex items-center justify-center text-slate-300"><i data-lucide="image" class="w-12 h-12"></i></div>
+                                <% } %>
+                                
+                                <!-- Category Badge -->
+                                <span class="absolute top-4 left-4 bg-navy-900/75 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm uppercase tracking-wider">
+                                    <%= p.type || 'Apartment' %>
+                                </span>
+
+                                <!-- Favorite Heart Trigger -->
+                                <button onclick="toggleFavorite(event, '<%= p._id %>')" class="absolute top-4 right-4 p-2 bg-white/90 hover:bg-white text-rose-500 rounded-full shadow-md transition-all duration-200 transform hover:scale-105 active:scale-95 focus:outline-none">
+                                    <i data-lucide="heart" class="w-4.5 h-4.5 favorite-icon" id="fav-icon-<%= p._id %>" style="fill: transparent;"></i>
+                                </button>
+                            </div>
+
+                            <!-- Content -->
+                            <div class="p-6 flex flex-col flex-1 space-y-4">
+                                <div class="space-y-1.5 flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <p class="text-brand-700 text-lg font-bold font-display">₹<%= p.price.toLocaleString('en-IN') %><span class="text-slate-400 text-xs font-normal"> / night</span></p>
+                                        <div class="flex items-center gap-1">
+                                            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                                            <span class="text-xs font-bold text-navy-800"><%= p.rating || '4.5' %></span>
+                                        </div>
+                                    </div>
+                                    
+                                    <h3 class="text-base sm:text-lg font-bold text-navy-900 line-clamp-1 group-hover:text-brand-700 transition-colors">
+                                        <a href="/properties/<%= p._id %>"><%= p.name %></a>
+                                    </h3>
+                                    
+                                    <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 leading-relaxed font-light"><%= p.description %></p>
+                                </div>
+
+                                <!-- Meta Info Icons -->
+                                <div class="grid grid-cols-3 gap-2 py-3 border-y border-slate-50 text-[11px] sm:text-xs text-slate-500 font-medium">
+                                    <div class="flex items-center gap-1.5 justify-center">
+                                        <i data-lucide="bed" class="w-4 h-4 text-slate-400"></i>
+                                        <span><%= p.bedrooms || 2 %> Beds</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 justify-center">
+                                        <i data-lucide="bath" class="w-4 h-4 text-slate-400"></i>
+                                        <span><%= p.bathrooms || 2 %> Baths</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 justify-center">
+                                        <i data-lucide="maximize" class="w-4 h-4 text-slate-400"></i>
+                                        <span><%= p.area || 1200 %> sqft</span>
+                                    </div>
+                                </div>
+
+                                <!-- Action Footer -->
+                                <div class="flex items-center justify-between pt-1 gap-2.5">
+                                    <div class="flex items-center gap-1 text-slate-400 text-xs truncate">
+                                        <i data-lucide="map-pin" class="w-3.5 h-3.5 flex-shrink-0"></i>
+                                        <span class="truncate"><%= p.location || 'Goa, India' %></span>
+                                    </div>
+                                    <a href="/properties/<%= p._id %>" class="inline-flex items-center gap-1 px-4 py-2 bg-brand-50 hover:bg-brand-700 text-brand-700 hover:text-white text-xs font-bold rounded-xl transition-all duration-200">
+                                        Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                <% }) %>
+            <% } else { %>
+                <div class="col-span-full py-16 text-center text-slate-500">
+                    <i data-lucide="search-code" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+                    <h3 class="text-lg font-bold text-navy-800">No Properties Found</h3>
+                    <p class="text-sm">Try resetting filters or adjusting search parameters.</p>
+                </div>
+            <% } %>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials-section" class="mb-20">
+        <div class="text-center mb-12">
+            <h2 class="text-2xl sm:text-3xl font-display font-bold text-navy-950">Guest Testimonials</h2>
+            <p class="text-sm text-slate-500 mt-1 max-w-md mx-auto">Hear what our guests have to say about their stays.</p>
+        </div>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Review 1 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 space-y-4">
+                <div class="flex items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=100" alt="Jane" class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h5 class="text-sm font-bold text-navy-900">Jane Doe</h5>
+                        <div class="flex text-amber-400"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed italic">
+                    "Our stay at the Luxury Oceanfront Villa was absolutely dreamlike. The beachfront access, modern interiors, and prompt customer support made it the best vacation ever!"
+                </p>
+            </div>
+            
+            <!-- Review 2 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 space-y-4">
+                <div class="flex items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100" alt="John" class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h5 class="text-sm font-bold text-navy-900">John Smith</h5>
+                        <div class="flex text-amber-400"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current text-slate-200"></i></div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed italic">
+                    "Cozy Mountain Cabin was exactly what we needed to escape the city noise. Excellent fireplace, snow paths nearby, and the booking cancellation policy gave us full piece of mind."
+                </p>
+            </div>
+            
+            <!-- Review 3 -->
+            <div class="bg-white p-6 rounded-2xl border border-slate-100 shadow-premium hover:shadow-premium-hover transition-all duration-300 space-y-4">
+                <div class="flex items-center gap-3">
+                    <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=100" alt="Sarah" class="w-10 h-10 rounded-full object-cover">
+                    <div>
+                        <h5 class="text-sm font-bold text-navy-900">Sarah Connor</h5>
+                        <div class="flex text-amber-400"><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i><i data-lucide="star" class="w-3.5 h-3.5 fill-current"></i></div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed italic">
+                    "The live support chat was a lifesaver! I had a question about checking-in early, and the support staff answered in under two minutes. Smooth experience and great loft!"
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter CTA Section -->
+    <section class="rounded-3xl bg-gradient-to-r from-brand-900 to-indigo-900 text-white p-8 sm:p-12 shadow-2xl relative overflow-hidden flex flex-col lg:flex-row items-center justify-between gap-8">
+        <div class="absolute -right-10 -bottom-10 w-44 h-44 rounded-full bg-white/5 pointer-events-none"></div>
+        <div class="absolute -left-10 -top-10 w-44 h-44 rounded-full bg-white/5 pointer-events-none"></div>
+        
+        <div class="text-center lg:text-left space-y-2 max-w-xl">
+            <h3 class="text-2xl sm:text-3xl font-display font-bold">Subscribe to our newsletter</h3>
+            <p class="text-sm text-brand-200">Receive hot deals, premium property openings, and travel inspiration directly in your inbox.</p>
+        </div>
+        
+        <div class="w-full lg:max-w-md">
+            <form onsubmit="handleSubscribe(event)" class="flex flex-col sm:flex-row gap-3 bg-white/5 border border-white/10 p-2 rounded-2xl backdrop-blur-md">
+                <input type="email" id="subscriber-email" placeholder="Enter your email" required class="flex-1 px-4 py-3 bg-white/10 border border-transparent focus:border-brand-300 rounded-xl text-sm outline-none text-white placeholder-slate-400 transition-colors">
+                <button type="submit" class="px-6 py-3 bg-white text-navy-950 font-bold rounded-xl text-sm shadow hover:bg-brand-100 transition-colors transform active:scale-95">Subscribe</button>
+            </form>
+        </div>
+    </section>
+
+</main>
+
+<script>
+    // LocalStorage Favorites Core Sync on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        syncFavoritesUI();
+    });
+
+    function syncFavoritesUI() {
+        const favorites = JSON.parse(localStorage.getItem('dream_favorites') || '[]');
+        favorites.forEach(id => {
+            const favIcon = document.getElementById(`fav-icon-${id}`);
+            if (favIcon) {
+                favIcon.style.fill = 'currentColor';
+            }
+        });
+    }
+
+    function toggleFavorite(event, id) {
+        event.preventDefault();
+        event.stopPropagation();
+        
+        let favorites = JSON.parse(localStorage.getItem('dream_favorites') || '[]');
+        const favIcon = document.getElementById(`fav-icon-${id}`);
+        
+        if (favorites.includes(id)) {
+            // Remove
+            favorites = favorites.filter(favId => favId !== id);
+            localStorage.setItem('dream_favorites', JSON.stringify(favorites));
+            if (favIcon) favIcon.style.fill = 'transparent';
+            showToast('Property removed from favorites', 'info');
+        } else {
+            // Add
+            favorites.push(id);
+            localStorage.setItem('dream_favorites', JSON.stringify(favorites));
+            if (favIcon) favIcon.style.fill = 'currentColor';
+            showToast('Property added to favorites', 'success');
+        }
+    }
+
+    // Dynamic Filter Submit (AJAX)
+    const filterForm = document.getElementById('main-filter-form');
+    if (filterForm) {
+        filterForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const formData = new FormData(filterForm);
+            const queryParams = new URLSearchParams();
+            
+            for (let [key, val] of formData.entries()) {
+                if (val !== '' && val !== 'all') {
+                    queryParams.append(key, val);
+                }
+            }
+            queryParams.append('json', 'true');
+            
+            const listContainer = document.getElementById('properties-list-container');
+            const countLabel = document.getElementById('property-count-label');
+            
+            listContainer.innerHTML = `
+                <div class="col-span-full py-16 text-center text-slate-500 animate-pulse">
+                    <i data-lucide="loader" class="w-8 h-8 text-brand-700 animate-spin mx-auto mb-3"></i>
+                    <p class="text-sm font-semibold">Updating catalog...</p>
+                </div>
+            `;
+            lucide.createIcons();
+            
+            fetch('/properties?' + queryParams.toString(), {
+                headers: { 'Accept': 'application/json' }
+            })
+            .then(res => res.json())
+            .then(properties => {
+                countLabel.textContent = `Showing ${properties.length} properties`;
+                
+                if (properties.length === 0) {
+                    listContainer.innerHTML = `
+                        <div class="col-span-full py-16 text-center text-slate-500 animate-fade-in">
+                            <i data-lucide="search-code" class="w-12 h-12 text-slate-300 mx-auto mb-3"></i>
+                            <h3 class="text-lg font-bold text-navy-800">No Properties Found</h3>
+                            <p class="text-sm">Try relaxing your filter parameters or search queries.</p>
+                        </div>
+                    `;
+                    lucide.createIcons();
+                    return;
+                }
+                
+                let html = '';
+                properties.forEach(p => {
+                    html += `
+                    <div class="property-card-container animate-fade-in-up" data-property-id="${p._id}">
+                        <div class="property-card bg-white border border-slate-100 rounded-2xl overflow-hidden shadow-premium hover:shadow-premium-hover flex flex-col h-full transform hover:-translate-y-1 transition-all duration-300 group">
+                            <div class="relative zoom-img-container h-52 overflow-hidden bg-slate-100">
+                                ${p.images && p.images.length > 0 
+                                    ? `<img src="${p.images[0]}" alt="${p.name}" class="w-full h-full object-cover">`
+                                    : `<div class="w-full h-full flex items-center justify-center text-slate-300"><i data-lucide="image" class="w-12 h-12"></i></div>`
+                                }
+                                <span class="absolute top-4 left-4 bg-navy-900/75 backdrop-blur-md text-white text-xs font-bold px-3 py-1 rounded-full shadow-sm uppercase tracking-wider">
+                                    ${p.type || 'Apartment'}
+                                </span>
+                                <button onclick="toggleFavorite(event, '${p._id}')" class="absolute top-4 right-4 p-2 bg-white/90 hover:bg-white text-rose-500 rounded-full shadow-md transition-all duration-200 transform hover:scale-105 active:scale-95 focus:outline-none">
+                                    <i data-lucide="heart" class="w-4.5 h-4.5 favorite-icon" id="fav-icon-${p._id}" style="fill: transparent;"></i>
+                                </button>
+                            </div>
+                            <div class="p-6 flex flex-col flex-1 space-y-4">
+                                <div class="space-y-1.5 flex-1">
+                                    <div class="flex items-center justify-between">
+                                        <p class="text-brand-700 text-lg font-bold font-display">₹${p.price.toLocaleString('en-IN')}<span class="text-slate-400 text-xs font-normal"> / night</span></p>
+                                        <div class="flex items-center gap-1">
+                                            <i data-lucide="star" class="w-4 h-4 text-amber-400 fill-amber-400"></i>
+                                            <span class="text-xs font-bold text-navy-800">${p.rating || '4.5'}</span>
+                                        </div>
+                                    </div>
+                                    <h3 class="text-base sm:text-lg font-bold text-navy-900 line-clamp-1 group-hover:text-brand-700 transition-colors">
+                                        <a href="/properties/${p._id}">${p.name}</a>
+                                    </h3>
+                                    <p class="text-slate-500 text-xs sm:text-sm line-clamp-2 leading-relaxed font-light">${p.description}</p>
+                                </div>
+                                <div class="grid grid-cols-3 gap-2 py-3 border-y border-slate-50 text-[11px] sm:text-xs text-slate-500 font-medium">
+                                    <div class="flex items-center gap-1.5 justify-center">
+                                        <i data-lucide="bed" class="w-4 h-4 text-slate-400"></i>
+                                        <span>${p.bedrooms || 2} Beds</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 justify-center">
+                                        <i data-lucide="bath" class="w-4 h-4 text-slate-400"></i>
+                                        <span>${p.bathrooms || 2} Baths</span>
+                                    </div>
+                                    <div class="flex items-center gap-1.5 justify-center">
+                                        <i data-lucide="maximize" class="w-4 h-4 text-slate-400"></i>
+                                        <span>${p.area || 1200} sqft</span>
+                                    </div>
+                                </div>
+                                <div class="flex items-center justify-between pt-1 gap-2.5">
+                                    <div class="flex items-center gap-1 text-slate-400 text-xs truncate">
+                                        <i data-lucide="map-pin" class="w-3.5 h-3.5 flex-shrink-0"></i>
+                                        <span class="truncate">${p.location || 'Goa, India'}</span>
+                                    </div>
+                                    <a href="/properties/${p._id}" class="inline-flex items-center gap-1 px-4 py-2 bg-brand-50 hover:bg-brand-700 text-brand-700 hover:text-white text-xs font-bold rounded-xl transition-all duration-200">
+                                        Details <i data-lucide="chevron-right" class="w-3.5 h-3.5"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    `;
+                });
+                
+                listContainer.innerHTML = html;
+                lucide.createIcons();
+                syncFavoritesUI();
+                
+                // Scroll page smoothly down to properties grid if not already there
+                document.getElementById('properties-section').scrollIntoView({ behavior: 'smooth' });
+            })
+            .catch(err => {
+                console.error(err);
+                showToast('Failed to fetch properties.', 'error');
+            });
+        });
+    }
+
+    // Reset filters
+    function resetFilters() {
+        filterForm.reset();
+        // Clear hidden city inputs if any
+        const locationInput = filterForm.querySelector('input[name="location"]');
+        if (locationInput) locationInput.value = '';
+        
+        filterForm.dispatchEvent(new Event('submit'));
+    }
+
+    // City Selection helper
+    function selectCity(city) {
+        const locationInput = document.querySelector('input[name="location"]');
+        if (locationInput) {
+            locationInput.value = city;
+            filterForm.dispatchEvent(new Event('submit'));
+        }
+    }
+
+    // Newsletter subscription toast
+    function handleSubscribe(e) {
+        e.preventDefault();
+        const emailEl = document.getElementById('subscriber-email');
+        showToast(`Thank you! ${emailEl.value} has been subscribed to the newsletter.`, 'success', 'Newsletter Subscribed');
+        emailEl.value = '';
+    }
+</script>
+
+<%- include('partials/footer') %>
